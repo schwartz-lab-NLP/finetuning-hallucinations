@@ -1,6 +1,7 @@
 # Why Fine-Tuning Encourages Hallucinations and How to Fix It
 
-Code for the paper *Why Fine-Tuning Encourages Hallucinations and How to Fix It*.
+Code for the paper [*Why Fine-Tuning Encourages Hallucinations and How to Fix
+It*](https://arxiv.org/abs/2604.15574) (Kaplan et al., 2026).
 
 Fine-tuning an LLM on facts it does not already know teaches it to answer
 confidently in situations where it has no knowledge to draw on — and that habit
@@ -246,10 +247,14 @@ data/                     EntityQuestions splits (see data/README.md)
 ## Citation
 
 ```bibtex
-@article{finetuning-hallucinations,
-  title  = {Why Fine-Tuning Encourages Hallucinations and How to Fix It},
-  author = {Kaplan, Guy and Schwartz, Roy},
-  year   = {2026}
+@misc{kaplan2026finetuningencourageshallucinationsfix,
+      title={Why Fine-Tuning Encourages Hallucinations and How to Fix It},
+      author={Guy Kaplan and Zorik Gekhman and Zhen Zhu and Lotem Rozner and Yuval Reif and Swabha Swayamdipta and Derek Hoiem and Roy Schwartz},
+      year={2026},
+      eprint={2604.15574},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2604.15574},
 }
 ```
 
