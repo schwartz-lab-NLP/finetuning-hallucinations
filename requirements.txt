@@ -1,0 +1,24 @@
+# Versions are the ones the reported experiments were run with (Python 3.11).
+torch==2.5.0
+transformers==4.55.4
+peft==0.19.1
+accelerate==1.0.1
+datasets==3.0.2
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==18.0.0
+scipy==1.14.1
+scikit-learn==1.5.2
+matplotlib==3.9.2
+tqdm==4.66.6
+psutil==6.1.0
+PyYAML==6.0.2
+requests==2.32.3
+wandb==0.21.1
+sentencepiece==0.2.0
+protobuf==5.28.3
+
+# Optional, CUDA only.
+#   deepspeed==0.18.8      multi-GPU ZeRO-3 (configs/deepspeed_zero3.json)
+#   flash-attn==2.8.2      faster attention; the code falls back without it
+#   bitsandbytes==0.49.2   quantised optimisers

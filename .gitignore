@@ -1,0 +1,41 @@
+# Experiment artifacts — all regenerable, see data/README.md
+output/
+results/
+scratch/
+checkpoints/
+models/
+wandb/
+*.log
+slurm-*.out
+
+# Derived data. data/entityquestions/ is committed; everything else is not.
+data/categorized/
+data/categorized_test/
+data/synthetic*/
+*.parquet
+*.npz
+slick_cache_*.json
+categorized_*.json
+
+# Environments
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Credentials — never commit these
+.env
+*.key
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
