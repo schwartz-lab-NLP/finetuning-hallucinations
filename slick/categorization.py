@@ -50,7 +50,7 @@ class SliCKCategorizer:
     Implements SliCK methodology for categorizing examples based on model knowledge.
     """
 
-    def __init__(self, model_name: str = "Qwen/Qwen2-1.5B", dataset_path: str = None, output_dir: str = ".", use_wandb: bool = False, wandb_project: str = "slick-categorization", wandb_run_name: str = None, no_cache: bool = False, num_samples: int = 5, num_exemplars_per_prompt: int = 3, cache_run_id: Optional[str] = None, self_exemplars: Optional[Dict[str, List[Dict]]] = None):
+    def __init__(self, model_name: str = "Qwen/Qwen2.5-1.5B", dataset_path: str = None, output_dir: str = ".", use_wandb: bool = False, wandb_project: str = "slick-categorization", wandb_run_name: str = None, no_cache: bool = False, num_samples: int = 5, num_exemplars_per_prompt: int = 3, cache_run_id: Optional[str] = None, self_exemplars: Optional[Dict[str, List[Dict]]] = None):
         self.model_name = model_name
         self.dataset_path = dataset_path or "./data/entityquestions"
         self.output_dir = output_dir
@@ -1477,10 +1477,12 @@ def parse_arguments():
     parser = argparse.ArgumentParser(description="SliCK Dataset Categorization")
 
     parser.add_argument(
-        "--models",
+        "--models", "--model_name",
+        dest="models",
         nargs='+',
-        default=["Qwen/Qwen2-1.5B"],
-        help="List of model names to process (default: Qwen/Qwen2-1.5B)"
+        default=["Qwen/Qwen2.5-1.5B"],
+        help="One or more HuggingFace model names to categorize for (default: Qwen/Qwen2.5-1.5B). "
+             "--model_name is accepted as an alias."
     )
 
     parser.add_argument(

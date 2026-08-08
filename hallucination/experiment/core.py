@@ -40,7 +40,7 @@ class SliCKHallucinationExperiment(
     ReportingMixin,
 ):
     def __init__(self,
-                 model_name: str = "Qwen/Qwen2-1.5B",
+                 model_name: str = "Qwen/Qwen2.5-1.5B",
                  classified_dataset_path: str = None,
                  output_dir: str = "./experiment_output",
                  known_ratio: float = 0.5,

@@ -15,8 +15,8 @@ def parse_arguments():
     parser.add_argument(
         "--model_name",
         type=str,
-        default="Qwen/Qwen2-1.5B",
-        help="HuggingFace model name (default: Qwen/Qwen2-1.5B)"
+        default="Qwen/Qwen2.5-1.5B",
+        help="HuggingFace model name (default: Qwen/Qwen2.5-1.5B)"
     )
 
     parser.add_argument(

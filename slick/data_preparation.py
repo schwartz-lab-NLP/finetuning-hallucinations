@@ -29,7 +29,7 @@ class SliCKDataPreparation:
     from the paper for categorizing examples based on model knowledge.
     """
     
-    def __init__(self, model_name: str = "Qwen/Qwen2-1.5B"):
+    def __init__(self, model_name: str = "Qwen/Qwen2.5-1.5B"):
         self.model_name = model_name
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
 

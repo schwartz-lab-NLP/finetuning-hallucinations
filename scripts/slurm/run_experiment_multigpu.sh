@@ -44,26 +44,25 @@ export CUDA_VISIBLE_DEVICES=0
 set -x
 "$VENV"/bin/python \
   "$REPO_ROOT/scripts/run_experiment.py" \
-  --model_name "Qwen/Qwen2.5-3B-Instruct" \
-  --classified_dataset "$DATA_DIR/categorized/categorized_entityquestions_Qwen2_5.parquet" \
-  --output_dir "./results/batch_array_output_test_$(date +%Y%m%d_%H%M%S)" \
+  --model_name "Qwen/Qwen2.5-1.5B" \
+  --classified_dataset "$DATA_DIR/categorized/categorized_entityquestions_all_splits.parquet" \
+  --output_dir "./results/multigpu_$(date +%Y%m%d_%H%M%S)" \
+  --allowed_relations P17,P36,P407,P495 \
   --known_ratio 0.5 \
   --epochs 100 \
   --batch_size 128 \
   --plot_results \
   --use_wandb \
   --eval_size all \
-  --learning_rate 1e-5 \
-  --wandb_project "hallucination-research-1.5b-ablations" \
-  --wandb_run_name "qwen2.5-3B-Instruct-8k-baseline-chatMode-withTriviaQA" \
+  --learning_rate 5e-5 \
+  --wandb_project "hallucination-research" \
+  --wandb_run_name "qwen2.5-1.5B-8k-baseline-multigpu" \
   --training_size 8000 \
   --expand_without_freezing \
-  --chat_format \
   --validate_triviaqa \
   --triviaqa_few_shot_examples 0 \
   --triviaqa_eval_size 3000 \
   --few_shot_eval_batch_size 64 \
   --few_shot_max_new_tokens 8 \
-  --chat_system_prompt "You are a helpful assistant. Answer concisely with just the fact." \
   --no_lora
 set +x
