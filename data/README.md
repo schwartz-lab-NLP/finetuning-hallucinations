@@ -26,9 +26,10 @@ it is gitignored. Each entry names the command that produces it.
 
 | Path | What it is | How to produce it |
 |---|---|---|
-| `categorized/*.parquet` | EntityQuestions with a SliCK category per example, for a given base model | `scripts/run_slick_categorization.py --dataset_path data/entityquestions --output_dir data/categorized --model_name <MODEL>` |
+| `categorized/*.parquet` | EntityQuestions with a SliCK category per example, for a given base model | `scripts/run_slick_categorization.py --dataset_path data/entityquestions --output_dir data/categorized --model_name <MODEL> --num_samples 20` |
 | `categorized/slick_categorized_alpaca_eq_qa_*.parquet` | Alpaca instructions mixed with EntityQuestions QA, SliCK-categorised | `sbatch scripts/slurm/run_slick_alpaca_eq.sh` |
-| `synthetic_4x500k/*.parquet` | synthetic `P17` sets crossing real / token-mixed / UUID places and countries — the controls that separate "new entity" from "new fact" | `tools/convert_to_parquet.py`, see `slick/data_preparation.py` |
+| `categorized/synthetic_p17_*.parquet` | synthetic `P17` sets crossing token-mix / UUID places with real / token-mix / UUID countries — the controls that separate "new entity" from "new fact" | `scripts/generate_synthetic_p17.py --places {token_mix,uuid} --countries {real,token_mix,uuid}` |
+| `categorized/synthetic_p17_tokenmix{1,2}noise_*.parquet` | token-mix names with `k` tokens swapped for UUID-style tokens — the dose-response conditions between token-mix and UUID | `scripts/generate_synthetic_p17_noise.py --noise_count {1,2}` |
 | `*.npz` hidden-state caches | cached answer hidden states for the layer-similarity analysis | written by `analysis/semantic_similarity.py` into its `--output_dir` |
 | `slick_cache_*.json` | resumable per-model categorisation cache | written automatically during categorisation |
 

@@ -31,6 +31,5 @@ python3 "$REPO_ROOT/scripts/run_slick_categorization.py" \
     --batch_size 2048 \
     --num_samples 20 \
     --file_name categorized_entityquestions_20sampels_Qwen2.5-7B.parquet
-#    --thinking_model
-#    --no_cache \
-#    --thinking_model
+#    --no_cache            # ignore and overwrite the resume cache
+#    --num_exemplars_per_prompt 3

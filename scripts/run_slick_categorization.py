@@ -4,7 +4,7 @@
     python scripts/run_slick_categorization.py \\
         --dataset_path data/entityquestions \\
         --output_dir output/slick \\
-        --model_name Qwen/Qwen2-1.5B
+        --model_name Qwen/Qwen2.5-1.5B
 
 See `slick/README.md` for the full argument list and the definition of the
 HighlyKnown / MaybeKnown / WeaklyKnown / Unknown buckets.

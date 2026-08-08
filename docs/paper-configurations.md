@@ -1,14 +1,30 @@
-# Paper configurations
+# Run configurations
 
-The exact invocations behind the runs reported in the paper, grouped by
-what they test. Weights & Biases flags and output directories have been
-stripped — add `--use_wandb --wandb_project ... --wandb_entity ...` and an
-`--output_dir` of your own. Dataset paths assume the layout described in
+Invocations from the experimental log behind the paper, grouped by what they
+test. Weights & Biases flags and output directories have been stripped — add
+`--use_wandb --wandb_project ... --wandb_entity ...` and an `--output_dir` of
+your own. Dataset paths assume the layout described in
 [`data/README.md`](../data/README.md).
 
-These are records of what was run, not a test suite; treat the sizes and
-epoch counts as the values used rather than as recommendations for a
-different model or dataset.
+**Read these as records of what was run, not as the paper's specification.**
+Two caveats matter:
+
+- **Not every run here is reported in the paper.** The log includes exploratory
+  runs on models the paper does not report (Qwen3-4B, Qwen3-4B-Base,
+  Qwen2-1.5B). The paper reports Qwen2.5-1.5B, Qwen2.5-7B and Llama-3.1-8B.
+- **Hyperparameters vary across the log.** The paper's EntityQuestions setting
+  is learning rate 5e-5, with self-distillation defaults λ=1, τ=0.5 and teacher
+  snapshot at epoch 1. Several runs below use other values (τ=2, lr 1e-5)
+  because they predate or probe around those settings. Where a run here
+  disagrees with the paper, the paper is the specification — start from the
+  main [README](../README.md), which lists the reported settings.
+
+The relation set also differs by model: SliCK categorisation is per-model, and
+the ≥30% `HighlyKnown` inclusion threshold selects `P17,P36,P407,P495` for
+Qwen2.5-1.5B but a different set for Llama-3.1-8B.
+
+These are not a test suite; treat the sizes and epoch counts as the values used
+rather than as recommendations for a different model or dataset.
 
 ## Downstream capability
 

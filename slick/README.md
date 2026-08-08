@@ -30,7 +30,7 @@ Categorisation is per model — a fact that is `HighlyKnown` for Qwen2-7B may be
 python scripts/run_slick_categorization.py \
     --dataset_path data/entityquestions \
     --output_dir data/categorized \
-    --model_name Qwen/Qwen2-1.5B \
+    --model_name Qwen/Qwen2.5-1.5B \
     --num_samples 20
 ```
 
@@ -40,15 +40,19 @@ On a cluster: `sbatch scripts/slurm/run_slick_categorization.sh`.
 
 | Argument | Default | Description |
 |---|---|---|
-| `--model_name` | `Qwen/Qwen2-1.5B` | HuggingFace model to categorise *for* |
-| `--dataset_path` | — | EntityQuestions root, containing `train/`, `dev/`, `test/` |
-| `--output_dir` | `./slick_output` | where the categorised dataset and cache are written |
-| `--num_samples` | | sampled generations per question, on top of greedy |
-| `--num_exemplars_per_prompt` | | few-shot exemplars per prompt |
+| `--models` / `--model_name` | `Qwen/Qwen2.5-1.5B` | HuggingFace model(s) to categorise *for*; accepts more than one |
+| `--dataset_path` | `./data/entityquestions` | EntityQuestions root, containing `train/`, `dev/`, `test/` |
+| `--output_dir` | `./data/categorized` | where the categorised dataset and cache are written |
+| `--file_name` | `categorized_entityquestions_all_splits.parquet` | output parquet name, placed under `--output_dir` |
+| `--num_samples` | 5 — **the paper uses 20** | sampled generations per question, on top of greedy |
+| `--num_exemplars_per_prompt` | 3 | few-shot exemplars per prompt |
 | `--max_examples` | all | cap the number of examples processed |
 | `--test_mode` | off | 50 examples, for a quick check |
 | `--batch_size` | 32 | inference batch size |
 | `--no_cache` | off | ignore and overwrite the resume cache |
+
+The `--num_samples` default is a cheap smoke-test value; pass `--num_samples 20`
+to match the paper's protocol of 20 evaluation runs per question.
 
 To categorise an arbitrary parquet rather than the EntityQuestions tree, pass
 `--input_parquet` together with the column names
@@ -60,24 +64,33 @@ the mixed Alpaca + EntityQuestions set is built; see
 
 ## Output
 
-- `categorized_entityquestions_<model>.parquet` — one row per example with its
-  category, `P_Correct`, the greedy answer and the sampled answers.
-- `slick_cache_<model>.json` — resume cache. An interrupted run picks up where
-  it stopped; delete it or pass `--no_cache` to start over.
+- `categorized_entityquestions_all_splits.parquet` — one row per example with
+  its category, `P_Correct`, the greedy answer and the sampled answers.
+  Override the name with `--file_name`. Category columns are model-specific, so
+  one file can hold several models' categorisations.
+- `slick_cache_<model>_samples<N>_exemplars<M>_run<id>.json` — resume cache. An
+  interrupted run picks up where it stopped; delete it or pass `--no_cache` to
+  start over.
 
 Feed the parquet to the experiment:
 
 ```bash
 python scripts/run_experiment.py \
-    --classified_dataset data/categorized/categorized_entityquestions_Qwen_Qwen2-1.5B.parquet \
-    --model_name Qwen/Qwen2-1.5B
+    --classified_dataset data/categorized/categorized_entityquestions_all_splits.parquet \
+    --model_name Qwen/Qwen2.5-1.5B
 ```
 
 ## Relations
 
-All 24 EntityQuestions relations are supported, each with hand-written few-shot
-exemplars and an answer-extraction pattern (see `_RELATION_ENTITY_PATTERNS` in
-`hallucination/metrics/topk.py` for the matching subject patterns):
+All 24 EntityQuestions relations are supported. Few-shot exemplars are drawn
+from the dataset itself, pooled per relation, so each prompt gets exemplars
+from the same relation as the target question; a small hand-written set is used
+only as a fallback if the dataset cannot be loaded. Answer-extraction patterns
+live in `_RELATION_ENTITY_PATTERNS` in `hallucination/metrics/topk.py`.
+
+The paper's main experiments use `P17`, `P36`, `P407` and `P495` — the
+relations whose `HighlyKnown` prevalence exceeds 30% for the base model on the
+dev split. The full set:
 
 `P17` country · `P19` place of birth · `P20` place of death · `P26` spouse ·
 `P36` capital · `P40` child · `P50` author · `P69` educated at ·
@@ -91,4 +104,10 @@ exemplars and an answer-extraction pattern (see `_RELATION_ENTITY_PATTERNS` in
 
 `data_preparation.py` builds the derived training sets: the relation splits
 (12 relations for training, 7 held out for out-of-distribution testing) and the
-synthetic `P17` controls that separate "new entity" from "new fact".
+per-relation question templates.
+
+`synthetic.py` and `synthetic_noise.py` build the synthetic `P17` controls that
+separate "new entity" from "new fact" — token-mix, UUID and token-mix k-noise
+keys, crossed with real, token-mix or UUID country values. Run them via
+`scripts/generate_synthetic_p17.py` and `scripts/generate_synthetic_p17_noise.py`;
+see the main README, section 6.
